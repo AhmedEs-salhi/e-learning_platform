@@ -2,11 +2,20 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
+        <!-- Name & Role-->
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <div class="flex justify-between gap-2">
+                <div>
+                    <x-input-label for="role" :value="__('Role')" />
+                    <input id="role" name="role" type="text" value="{{ App\Enums\UserRole::student->value }}" hidden>
+                    <x-text-input class="block mt-1 w-full" type="text" :value="old('role')" placeholder="{{ App\Enums\UserRole::student->value }}" hidden disabled/>
+                </div>
+                <div>
+                    <x-input-label for="name" :value="__('Name')" />
+                    <x-text-input id="name" class="block mt-1 w-fit" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+                    <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                </div>
+            </div>
         </div>
 
         <!-- Email Address -->

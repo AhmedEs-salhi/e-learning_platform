@@ -13,11 +13,19 @@ class CheckUserRole
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string $role): Response
     {
-        dd($request);
-        if ($request->role->value !== auth()->user()->role->value) {
-            return redirect('/login');
+        \Log::debug('RoleMiddleware', [
+            'url'        => $request->fullUrl(),
+            'route_name' => $request->route()?->getName(),
+            'middleware' => $request->route()?->gatherMiddleware(),
+            'expected'   => $role,
+            'actual'     => $request->user()?->role?->name,
+        ]);
+//        dd($request->user()->role->name . ' ' . $role);
+        //dd($role);
+        if (! $request->user() || $request->user()->role->name !== $role) {
+            abort(403, 'Unauthorized action.');
         }
         return $next($request);
     }
